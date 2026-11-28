@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shirish Pisal – Portfolio</title>
+<meta name="description" content="Shirish Vishwas Pisal – founder's office, product and project work, AI automation. Case studies with problem, what I built and the result.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* =========================================================
+   HOW TO EDIT: change the text inside the HTML below.
+   Colors and fonts are set once here in :root.
+   ========================================================= */
+:root {
+  --bg: #F6F7F9; --surface: #FFFFFF; --ink: #16202E; --muted: #5B6677; --line: #DDE2EA;
+  --accent: #0B6E8F; --accent-soft: #E3F1F6; --good: #1D7F4E;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #0E141B; --surface: #16202B; --ink: #E7ECF2; --muted: #9AA6B6; --line: #283444;
+  --accent: #5CC3E0; --accent-soft: #15303B; --good: #5BD69A; color-scheme: dark } }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: var(--accent); }
+.wrap { max-width: 980px; margin: 0 auto; }
+nav { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+nav .wrap { display: flex; gap: 18px; align-items: center; justify-content: space-between; padding-block: 10px; flex-wrap: wrap; }
+nav .name { font-family: var(--display); font-weight: 700; }
+nav .links { display: flex; gap: 16px; flex-wrap: wrap; font-size: .92rem; }
+nav .links a { color: var(--muted); text-decoration: none; }
+nav .links a:hover { color: var(--accent); }
+
+header.hero { padding-block: 56px 40px; display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; }
+@media (max-width: 700px) { header.hero { grid-template-columns: 1fr; } header.hero img { order: -1; } }
+.eyebrow { font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+h1 { font-family: var(--display); font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; margin: 8px 0 14px; text-wrap: balance; }
+.lead { font-size: 1.1rem; color: var(--muted); max-width: 60ch; margin: 0 0 22px; }
+.hero img { width: 150px; height: 150px; object-fit: cover; border-radius: 50%; border: 3px solid var(--surface); box-shadow: 0 0 0 1px var(--line); }
+.btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn { display: inline-block; padding: 10px 16px; border-radius: 8px; font-weight: 600; text-decoration: none; font-size: .95rem; }
+.btn.primary { background: var(--accent); color: var(--surface); }
+.btn.ghost { border: 1px solid var(--line); color: var(--ink); background: var(--surface); }
+.status { display: inline-flex; gap: 8px; align-items: center; font-size: .9rem; color: var(--muted); margin-top: 16px; }
+.status::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--good); }
+
+section { padding-block: 36px; border-top: 1px solid var(--line); }
+h2 { font-family: var(--display); font-size: 1.6rem; margin: 0 0 6px; }
+.sub { color: var(--muted); margin: 0 0 22px; }
+
+.numbers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 640px) { .numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.num { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+.num b { display: block; font-family: var(--display); font-size: 1.6rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+.num span { font-size: .9rem; color: var(--muted); }
+
+.cases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 760px) { .cases { grid-template-columns: minmax(0, 1fr); } }
+.case { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.case h3 { font-family: var(--display); font-size: 1.15rem; margin: 0; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tags span { font-size: .75rem; background: var(--accent-soft); color: var(--accent); padding: 2px 8px; border-radius: 999px; font-weight: 600; }
+.case dl { margin: 0; display: grid; gap: 6px; }
+.case dt { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+.case dd { margin: 0; }
+.case .result { margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--line); font-weight: 600; }
+
+.timeline { display: grid; gap: 14px; }
+.role { display: grid; grid-template-columns: 170px 1fr; gap: 16px; }
+@media (max-width: 600px) { .role { grid-template-columns: 1fr; gap: 2px; } }
+.role .when { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
+.role h3 { margin: 0; font-size: 1.02rem; }
+.role p { margin: 2px 0 0; color: var(--muted); font-size: .95rem; }
+
+.skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 640px) { .skills { grid-template-columns: minmax(0, 1fr); } }
+.skill { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+.skill h3 { margin: 0 0 6px; font-size: 1rem; }
+.skill p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+footer { padding-block: 36px 56px; border-top: 1px solid var(--line); }
+.contact { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+.small { font-size: .85rem; color: var(--muted); margin-top: 18px; }
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <span class="name">Shirish Pisal</span>
+  <div class="links"><a href="#work">Case studies</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+</div></nav>
+
+<div class="wrap">
+
+<!-- ===== HERO: edit your headline, intro and availability here ===== -->
+<header class="hero">
+  <div>
+    <div class="eyebrow">Founder's Office · Product &amp; Projects · AI Automation</div>
+    <h1>I turn messy problems into processes, tools and AI that people use every day.</h1>
+    <p class="lead">Mechanical engineer with an M.Sc. in Technology Management. I have worked in a Munich deep-tech startup, at Infineon, Valeo and Capgemini: steering projects across teams, leading customer implementations, building reporting and business cases, and building AI agents and automations myself.</p>
+    <div class="btns">
+      <a class="btn primary" href="mailto:shirish.pisal@gmail.com">Email me</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/shirishpisal" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <div class="status">Available from 1 December 2026 · Based in Ingolstadt, open to relocation</div>
+  </div>
+  <img src="photo.jpg" alt="Portrait of Shirish Pisal">
+</header>
+
+<!-- ===== KEY NUMBERS ===== -->
+<section>
+  <h2>In numbers</h2>
+  <p class="sub">Results from real projects, not slides.</p>
+  <div class="numbers">
+    <div class="num"><b>1 week → 1 day</b><span>with an AI knowledge base I built</span></div>
+    <div class="num"><b>2 weeks → 1 hour</b><span>to prepare investor reporting</span></div>
+    <div class="num"><b>8</b><span>customer installations taken to go-live</span></div>
+    <div class="num"><b>30+</b><span>SAP change requests for Bayer AG, from requirement to production</span></div>
+    <div class="num"><b>20+ teams</b><span>in 4 countries aligned for a global rollout</span></div>
+    <div class="num"><b>300+</b><span>employees trained on using GenAI safely</span></div>
+  </div>
+</section>
+
+<!-- ===== CASE STUDIES: copy one <article> block to add a new project ===== -->
+<section id="work">
+  <h2>Case studies</h2>
+  <p class="sub">What the problem was, what I built and what changed.</p>
+  <div class="cases">
+
+    <article class="case">
+      <h3>AI knowledge base for the whole company</h3>
+      <div class="tags"><span>Claude API</span><span>Notion API</span><span>Python</span><span>Evals</span></div>
+      <dl>
+        <dt>Problem</dt><dd>Knowledge was spread across Notion and documents; a recurring research and knowledge task took about a week.</dd>
+        <dt>What I built</dt><dd>Researched options and made the build-vs-buy case; built a structured knowledge library and a Python sync script (with Claude Code) that detects changes; wrote test cases to check the AI's answers; ran a pilot, then rolled it out to everyone.</dd>
+      </dl>
+      <div class="result">Result: one week of work cut to one day; used across the company.</div>
+    </article>
+
+    <article class="case">
+      <h3>AI agents in everyday work</h3>
+      <div class="tags"><span>Notion AI</span><span>Make.com</span><span>Claude Skills</span></div>
+      <dl>
+        <dt>Problem</dt><dd>Filling in templates, updating meeting notes and pulling figures from documents cost the teams time every week.</dd>
+        <dt>What I built</dt><dd>Notion agents that fill templates and update meeting notes; a Make.com agent that pulls data from different documents to keep figures current; my own Claude Skills with fact bases, rules and automatic checks.</dd>
+      </dl>
+      <div class="result">Result: used daily by several teams; consistent quality on repeated tasks.</div>
+    </article>
+
+    <article class="case">
+      <h3>Automated reporting for leadership and investors</h3>
+      <div class="tags"><span>Grafana</span><span>SQL</span><span>REST API</span><span>Pipedrive</span></div>
+      <dl>
+        <dt>Problem</dt><dd>Preparing investor slides with current figures took around two weeks, and some metrics did not add up.</dd>
+        <dt>What I built</dt><dd>Live dashboards for sales funnel, hiring, machine throughput and test data, with Pipedrive connected via REST API; a monthly KPI reporting routine; checked the metrics against SQL and found the data gaps (missing tags) behind wrong numbers.</dd>
+      </dl>
+      <div class="result">Result: reporting prep cut from two weeks to one hour.</div>
+    </article>
+
+    <article class="case">
+      <h3>Customer implementations to go-live</h3>
+      <div class="tags"><span>Kick-offs</span><span>Requirements</span><span>SOPs</span><span>Suppliers</span></div>
+      <dl>
+        <dt>Problem</dt><dd>AI-based machines had to go live at customer sites on time, with many teams, suppliers and open questions involved.</dd>
+        <dt>What I built</dt><dd>Ran customer kick-offs, gathered requirements on site, did installations myself, coordinated orders and suppliers, tracked time to go-live per site and wrote customer SOPs with the operations team for the handover.</dd>
+      </dl>
+      <div class="result">Result: 8 installations for 2 customers coordinated through to go-live.</div>
+    </article>
+
+    <article class="case">
+      <h3>A development process the team actually uses</h3>
+      <div class="tags"><span>Stage-gate</span><span>Scrum</span><span>Product ownership</span></div>
+      <dl>
+        <dt>Problem</dt><dd>A fast-moving R&amp;D team needed structure without bureaucracy, and the next machine generation needed a clear scope.</dd>
+        <dt>What I built</dt><dd>A 7-phase process from requirement to rollout with a milestone per phase, used on a customer project; split the next generation into an MVP and two follow-up versions; Scrum Master for hardware, software and data teams (16 people).</dd>
+      </dl>
+      <div class="result">Result: clear scope, milestones and one backlog for three teams.</div>
+    </article>
+
+    <article class="case">
+      <h3>SAP change requests for Bayer AG</h3>
+      <div class="tags"><span>SAP SD</span><span>Order-to-cash</span><span>Consulting</span></div>
+      <dl>
+        <dt>Problem</dt><dd>Bayer's order-to-cash processes needed changes, including a new plant setup and customer master data.</dd>
+        <dt>What I built</dt><dd>Gathered requirements from Bayer stakeholders, implemented the changes in development myself and took them through quality checks to production; built backend jobs that process orders and deliveries automatically.</dd>
+      </dl>
+      <div class="result">Result: 30+ change requests delivered and 40+ backend jobs built.</div>
+    </article>
+
+    <article class="case">
+      <h3>Global platform rollout at Infineon</h3>
+      <div class="tags"><span>Jira</span><span>Confluence</span><span>Power BI</span><span>UAT</span></div>
+      <dl>
+        <dt>Problem</dt><dd>A product innovation platform had to be rolled out to product teams on three continents.</dd>
+        <dt>What I built</dt><dd>Turned requirements into Jira user stories with acceptance criteria, ran UAT and release planning with IT, managed access for users and built Power BI dashboards on rollout coverage and product KPIs.</dd>
+      </dl>
+      <div class="result">Result: 20+ teams in the USA, China, India and Germany; 200+ users.</div>
+    </article>
+
+    <article class="case">
+      <h3>Decision criteria for innovation at Valeo</h3>
+      <div class="tags"><span>Master's thesis</span><span>BPMN</span><span>TRL</span></div>
+      <dl>
+        <dt>Problem</dt><dd>Management needed a clear way to decide which innovations to pursue, and how.</dd>
+        <dt>What I built</dt><dd>An Idea-to-Launch process in BPMN with milestones and a steering committee; company-specific decision criteria, applied to 50+ technologies and 25+ business models.</dd>
+      </dl>
+      <div class="result">Result: a steering committee that makes real portfolio decisions.</div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ===== EXPERIENCE ===== -->
+<section id="experience">
+  <h2>Experience</h2>
+  <p class="sub">Full details in my CV, available on request.</p>
+  <div class="timeline">
+    <div class="role"><div class="when">04/2026 – 11/2026</div><div><h3>Founder's Associate to the CTO · Omegga GmbH, Munich</h3><p>Deep-tech startup (AI-based machines). Strategic projects, customer implementations, reporting, AI and automation, Scrum Master.</p></div></div>
+    <div class="role"><div class="when">06/2025 – 03/2026</div><div><h3>Working Student · Infineon Technologies, Munich</h3><p>Global rollout of a product innovation platform; Power BI dashboards.</p></div></div>
+    <div class="role"><div class="when">09/2024 – 02/2025</div><div><h3>Master's Thesis · Valeo, Herzogenaurach</h3><p>Idea-to-Launch process and decision criteria for innovation.</p></div></div>
+    <div class="role"><div class="when">02/2024 – 07/2024</div><div><h3>Intern · Infineon Technologies, Munich</h3><p>Market and competitor analyses for 10+ strategy projects; GenAI training for 300+ users.</p></div></div>
+    <div class="role"><div class="when">09/2021 – 09/2022</div><div><h3>Business Consultant · Capgemini, Mumbai</h3><p>SAP order-to-cash for Bayer AG.</p></div></div>
+    <div class="role"><div class="when">09/2020 – 08/2021</div><div><h3>Graduate Trainee · Bharat Electronics Limited, Pune</h3><p>Ventilator production during COVID-19; Lean (5S, Kaizen).</p></div></div>
+  </div>
+</section>
+
+<!-- ===== SKILLS ===== -->
+<section id="skills">
+  <h2>Skills</h2>
+  <p class="sub">Tools I use in real work.</p>
+  <div class="skills">
+    <div class="skill"><h3>AI &amp; automation</h3><p>Claude (API, Code, own Skills), ChatGPT, Copilot, AI agents, evals, Make.com, Zapier, Power Automate</p></div>
+    <div class="skill"><h3>Data &amp; integration</h3><p>SQL, REST APIs, Grafana, Power BI, Excel (advanced), Python (basic, AI-assisted), SAP SD</p></div>
+    <div class="skill"><h3>Product &amp; projects</h3><p>Scrum, stage-gate, requirements (BRD, PRD, user stories), roadmaps, business cases, Jira, Confluence, Notion</p></div>
+    <div class="skill"><h3>Education &amp; languages</h3><p>M.Sc. Global Foresight and Technology Management, TH Ingolstadt (1.9) · B.E. Mechanical Engineering, Pune · English C1, German B2, Hindi and Marathi native</p></div>
+  </div>
+</section>
+
+</div>
+
+<!-- ===== CONTACT ===== -->
+<footer id="contact"><div class="wrap">
+  <h2>Contact</h2>
+  <p class="sub">Happy to show the knowledge base, agents and dashboards in a call.</p>
+  <div class="contact">
+    <span>Email: <a href="mailto:shirish.pisal@gmail.com">shirish.pisal@gmail.com</a></span>
+    <span>LinkedIn: <a href="https://www.linkedin.com/in/shirishpisal" target="_blank" rel="noopener">linkedin.com/in/shirishpisal</a></span>
+  </div>
+  <p class="small">© 2026 Shirish Vishwas Pisal</p>
+</div></footer>
+
+</body>
+</html>
