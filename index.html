@@ -18,7 +18,8 @@
   --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
   --body: "Inter", "Segoe UI", system-ui, sans-serif;
 }
-@media (prefers-color-scheme: dark) { :root {
+:root[data-theme="dark"] { --bg: #0E141B; --surface: #16202B; --ink: #E7ECF2; --muted: #9AA6B6; --line: #283444; --accent: #5CC3E0; --accent-soft: #15303B; --good: #5BD69A; color-scheme: dark }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #0E141B; --surface: #16202B; --ink: #E7ECF2; --muted: #9AA6B6; --line: #283444;
   --accent: #5CC3E0; --accent-soft: #15303B; --good: #5BD69A; color-scheme: dark } }
 * { box-sizing: border-box; }
@@ -84,13 +85,30 @@ h2 { font-family: var(--display); font-size: 1.6rem; margin: 0 0 6px; }
 footer { padding-block: 36px 56px; border-top: 1px solid var(--line); }
 .contact { display: flex; flex-wrap: wrap; gap: 10px 24px; }
 .small { font-size: .85rem; color: var(--muted); margin-top: 18px; }
+
+/* ---------- dynamic parts ---------- */
+.progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--accent); z-index: 10; }
+nav .links a.active { color: var(--accent); font-weight: 600; }
+.rotate { color: var(--accent); white-space: nowrap; border-right: 3px solid var(--accent); padding-right: 2px; }
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.js .reveal.in { opacity: 1; transform: none; }
+.case, .num, .skill { transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+.case:hover, .num:hover, .skill:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 8px 24px -12px rgba(0,0,0,.25); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.filters button { font: 600 .85rem var(--body); padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.filters button:focus-visible, .theme:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.case[hidden] { display: none; }
+.theme { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 4px 10px; font: 600 .8rem var(--body); cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .js .reveal { opacity: 1; transform: none; transition: none; } .case, .num, .skill { transition: none; } .rotate { border-right: 0; } }
 </style>
 </head>
 <body>
 
+<div class="progress" id="progress"></div>
 <nav><div class="wrap">
   <span class="name">Shirish Pisal</span>
-  <div class="links"><a href="#work">Case studies</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+  <div class="links"><a href="#work">Case studies</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark mode">◐ Theme</button></div>
 </div></nav>
 
 <div class="wrap">
@@ -99,7 +117,7 @@ footer { padding-block: 36px 56px; border-top: 1px solid var(--line); }
 <header class="hero">
   <div>
     <div class="eyebrow">Founder's Office · Product &amp; Projects · AI Automation</div>
-    <h1>I turn messy problems into processes, tools and AI that people use every day.</h1>
+    <h1>I turn messy problems into <span class="rotate" id="rotate">processes</span><br>that people use every day.</h1>
     <p class="lead">Mechanical engineer with an M.Sc. in Technology Management. I have worked in a Munich deep-tech startup, at Infineon, Valeo and Capgemini: steering projects across teams, leading customer implementations, building reporting and business cases, and building AI agents and automations myself.</p>
     <div class="btns">
       <a class="btn primary" href="mailto:shirish.pisal@gmail.com">Email me</a>
@@ -117,10 +135,10 @@ footer { padding-block: 36px 56px; border-top: 1px solid var(--line); }
   <div class="numbers">
     <div class="num"><b>1 week → 1 day</b><span>with an AI knowledge base I built</span></div>
     <div class="num"><b>2 weeks → 1 hour</b><span>to prepare investor reporting</span></div>
-    <div class="num"><b>8</b><span>customer installations taken to go-live</span></div>
-    <div class="num"><b>30+</b><span>SAP change requests for Bayer AG, from requirement to production</span></div>
-    <div class="num"><b>20+ teams</b><span>in 4 countries aligned for a global rollout</span></div>
-    <div class="num"><b>300+</b><span>employees trained on using GenAI safely</span></div>
+    <div class="num"><b data-count="8">8</b><span>customer installations taken to go-live</span></div>
+    <div class="num"><b data-count="30" data-suffix="+">30+</b><span>SAP change requests for Bayer AG, from requirement to production</span></div>
+    <div class="num"><b data-count="20" data-suffix="+ teams">20+ teams</b><span>in 4 countries aligned for a global rollout</span></div>
+    <div class="num"><b data-count="300" data-suffix="+">300+</b><span>employees trained on using GenAI safely</span></div>
   </div>
 </section>
 
@@ -128,9 +146,16 @@ footer { padding-block: 36px 56px; border-top: 1px solid var(--line); }
 <section id="work">
   <h2>Case studies</h2>
   <p class="sub">What the problem was, what I built and what changed.</p>
+  <div class="filters" role="group" aria-label="Filter case studies">
+    <button type="button" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" data-filter="ai" aria-pressed="false">AI &amp; automation</button>
+    <button type="button" data-filter="data" aria-pressed="false">Data &amp; reporting</button>
+    <button type="button" data-filter="delivery" aria-pressed="false">Projects &amp; delivery</button>
+    <button type="button" data-filter="strategy" aria-pressed="false">Strategy &amp; consulting</button>
+  </div>
   <div class="cases">
 
-    <article class="case">
+    <article class="case" data-cat="ai">
       <h3>AI knowledge base for the whole company</h3>
       <div class="tags"><span>Claude API</span><span>Notion API</span><span>Python</span><span>Evals</span></div>
       <dl>
@@ -140,7 +165,7 @@ footer { padding-block: 36px 56px; border-top: 1px solid var(--line); }
       <div class="result">Result: one week of work cut to one day; used across the company.</div>
     </article>
 
-    <article class="case">
+    <article class="case" data-cat="ai">
       <h3>AI agents in everyday work</h3>
       <div class="tags"><span>Notion AI</span><span>Make.com</span><span>Claude Skills</span></div>
       <dl>
@@ -150,7 +175,7 @@ footer { padding-block: 36px 56px; border-top: 1px solid var(--line); }
       <div class="result">Result: used daily by several teams; consistent quality on repeated tasks.</div>
     </article>
 
-    <article class="case">
+    <article class="case" data-cat="data ai">
       <h3>Automated reporting for leadership and investors</h3>
       <div class="tags"><span>Grafana</span><span>SQL</span><span>REST API</span><span>Pipedrive</span></div>
       <dl>
@@ -160,7 +185,7 @@ footer { padding-block: 36px 56px; border-top: 1px solid var(--line); }
       <div class="result">Result: reporting prep cut from two weeks to one hour.</div>
     </article>
 
-    <article class="case">
+    <article class="case" data-cat="delivery">
       <h3>Customer implementations to go-live</h3>
       <div class="tags"><span>Kick-offs</span><span>Requirements</span><span>SOPs</span><span>Suppliers</span></div>
       <dl>
@@ -170,7 +195,7 @@ footer { padding-block: 36px 56px; border-top: 1px solid var(--line); }
       <div class="result">Result: 8 installations for 2 customers coordinated through to go-live.</div>
     </article>
 
-    <article class="case">
+    <article class="case" data-cat="delivery">
       <h3>A development process the team actually uses</h3>
       <div class="tags"><span>Stage-gate</span><span>Scrum</span><span>Product ownership</span></div>
       <dl>
@@ -180,7 +205,7 @@ footer { padding-block: 36px 56px; border-top: 1px solid var(--line); }
       <div class="result">Result: clear scope, milestones and one backlog for three teams.</div>
     </article>
 
-    <article class="case">
+    <article class="case" data-cat="strategy delivery">
       <h3>SAP change requests for Bayer AG</h3>
       <div class="tags"><span>SAP SD</span><span>Order-to-cash</span><span>Consulting</span></div>
       <dl>
@@ -190,7 +215,7 @@ footer { padding-block: 36px 56px; border-top: 1px solid var(--line); }
       <div class="result">Result: 30+ change requests delivered and 40+ backend jobs built.</div>
     </article>
 
-    <article class="case">
+    <article class="case" data-cat="delivery data">
       <h3>Global platform rollout at Infineon</h3>
       <div class="tags"><span>Jira</span><span>Confluence</span><span>Power BI</span><span>UAT</span></div>
       <dl>
@@ -200,7 +225,7 @@ footer { padding-block: 36px 56px; border-top: 1px solid var(--line); }
       <div class="result">Result: 20+ teams in the USA, China, India and Germany; 200+ users.</div>
     </article>
 
-    <article class="case">
+    <article class="case" data-cat="strategy">
       <h3>Decision criteria for innovation at Valeo</h3>
       <div class="tags"><span>Master's thesis</span><span>BPMN</span><span>TRL</span></div>
       <dl>
@@ -252,5 +277,74 @@ footer { padding-block: 36px 56px; border-top: 1px solid var(--line); }
   <p class="small">© 2026 Shirish Vishwas Pisal</p>
 </div></footer>
 
+
+<script>
+/* Small, safe enhancements. The page works fully without them. */
+(function () {
+  var root = document.documentElement; root.classList.add('js');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Theme toggle (remembered on this device)
+  try { var t = localStorage.getItem('theme'); if (t) root.setAttribute('data-theme', t); } catch (e) {}
+  document.getElementById('theme').addEventListener('click', function () {
+    var dark = root.getAttribute('data-theme') ? root.getAttribute('data-theme') === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = dark ? 'light' : 'dark'; root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+
+  // Rotating word in the headline (edit the list to change the words)
+  var words = ['processes', 'dashboards', 'AI agents', 'automations', 'go-lives'];
+  var el = document.getElementById('rotate');
+  if (!reduce && el) {
+    var i = 0;
+    setInterval(function () {
+      i = (i + 1) % words.length; var w = words[i], n = 0; el.textContent = '';
+      var typing = setInterval(function () { el.textContent = w.slice(0, ++n); if (n >= w.length) clearInterval(typing); }, 70);
+    }, 2600);
+  }
+
+  // Reveal on scroll + count-up numbers
+  var items = document.querySelectorAll('section, .case, .num, .skill, .role');
+  items.forEach(function (x) { x.classList.add('reveal'); });
+  function countUp(b) {
+    var end = +b.dataset.count, suf = b.dataset.suffix || '', start = null;
+    if (reduce) { b.textContent = end + suf; return; }
+    function step(ts) { if (!start) start = ts; var p = Math.min((ts - start) / 1200, 1);
+      b.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + suf; if (p < 1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (!e.isIntersecting) return; e.target.classList.add('in');
+        e.target.querySelectorAll('[data-count]').forEach(function (b) { if (!b.dataset.done) { b.dataset.done = 1; countUp(b); } });
+        io.unobserve(e.target); });
+    }, { threshold: 0.12 });
+    items.forEach(function (x) { io.observe(x); });
+  } else { items.forEach(function (x) { x.classList.add('in'); }); }
+
+  // Case study filters
+  var btns = document.querySelectorAll('.filters button');
+  btns.forEach(function (b) { b.addEventListener('click', function () {
+    btns.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+    var f = b.dataset.filter;
+    document.querySelectorAll('.case').forEach(function (c) {
+      c.hidden = !(f === 'all' || (' ' + c.dataset.cat + ' ').indexOf(' ' + f + ' ') > -1);
+      if (!c.hidden) c.classList.add('in');
+    });
+  }); });
+
+  // Reading progress bar + active link in the menu
+  var bar = document.getElementById('progress');
+  var links = document.querySelectorAll('nav .links a');
+  function onScroll() {
+    var h = document.documentElement; var max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+    var cur = '';
+    ['work', 'experience', 'skills', 'contact'].forEach(function (id) { var s = document.getElementById(id); if (s && s.getBoundingClientRect().top < 140) cur = id; });
+    links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + cur); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+})();
+</script>
 </body>
 </html>
