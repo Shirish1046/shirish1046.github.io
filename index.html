@@ -63,7 +63,7 @@ h2 { font-family: var(--display); font-size: 1.6rem; margin: 0 0 6px; }
 .sub { color: var(--muted); margin: 0 0 22px; }
 
 .numbers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-@media (max-width: 640px) { .numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); } .numbers .num:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 .num { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
 .num b { display: block; font-family: var(--display); font-size: 1.6rem; color: var(--accent); font-variant-numeric: tabular-nums; }
 .num span { font-size: .9rem; color: var(--muted); }
@@ -149,6 +149,9 @@ nav .links a.active { color: var(--accent); font-weight: 600; }
     <div class="num"><b data-count="30" data-suffix="+">30+</b><span>SAP change requests for Bayer AG, from requirement to production</span></div>
     <div class="num"><b data-count="20" data-suffix="+ teams">20+ teams</b><span>in 4 countries aligned for a global rollout</span></div>
     <div class="num"><b data-count="300" data-suffix="+">300+</b><span>employees trained on using GenAI safely</span></div>
+    <div class="num"><b data-count="30" data-suffix="+">30+</b><span>Jira user stories with acceptance criteria for a global rollout</span></div>
+    <div class="num"><b data-count="40" data-suffix="+">40+</b><span>SAP backend jobs that process orders and deliveries automatically</span></div>
+    <div class="num"><b data-count="16">16</b><span>people in 3 Scrum teams I ran as Scrum Master (2-week sprints)</span></div>
   </div>
 </section>
 
@@ -230,9 +233,9 @@ nav .links a.active { color: var(--accent); font-weight: 600; }
       <div class="tags"><span>Jira</span><span>Confluence</span><span>Power BI</span><span>UAT</span></div>
       <dl>
         <dt>Problem</dt><dd>A product innovation platform had to be rolled out to product teams on three continents.</dd>
-        <dt>What I built</dt><dd>Turned requirements into Jira user stories with acceptance criteria, ran UAT and release planning with IT, managed access for users and built Power BI dashboards on rollout coverage and product KPIs.</dd>
+        <dt>What I built</dt><dd>Wrote 30+ Jira user stories with acceptance criteria and linked them back to requirements in Confluence, created the user onboarding in Confluence, ran UAT and release planning with IT, managed access for users and built Power BI dashboards on rollout coverage and product KPIs.</dd>
       </dl>
-      <div class="result">Result: 20+ teams in the USA, China, India and Germany; 200+ users.</div>
+      <div class="result">Result: 20+ teams in the USA, China, India and Germany; 200+ users onboarded; 30+ user stories delivered.</div>
     </article>
 
     <article class="case" data-cat="strategy">
@@ -254,10 +257,10 @@ nav .links a.active { color: var(--accent); font-weight: 600; }
   <p class="sub">Full details in my CV, available on request.</p>
   <div class="timeline">
     <div class="role"><div class="when">04/2026 – 11/2026</div><div><h3>Founder's Associate to the CTO · Omegga GmbH, Munich</h3><p>Deep-tech startup (AI-based machines). Strategic projects, customer implementations, reporting, AI and automation, Scrum Master.</p></div></div>
-    <div class="role"><div class="when">06/2025 – 03/2026</div><div><h3>Working Student · Infineon Technologies, Munich</h3><p>Global rollout of a product innovation platform; Power BI dashboards.</p></div></div>
+    <div class="role"><div class="when">06/2025 – 03/2026</div><div><h3>Working Student · Infineon Technologies, Munich</h3><p>Global rollout of a product innovation platform: 30+ Jira user stories, user onboarding in Confluence, UAT and Power BI dashboards; calls with US teams.</p></div></div>
     <div class="role"><div class="when">09/2024 – 02/2025</div><div><h3>Master's Thesis · Valeo, Herzogenaurach</h3><p>Idea-to-Launch process and decision criteria for innovation.</p></div></div>
-    <div class="role"><div class="when">02/2024 – 07/2024</div><div><h3>Intern · Infineon Technologies, Munich</h3><p>Market and competitor analyses for 10+ strategy projects; GenAI training for 300+ users.</p></div></div>
-    <div class="role"><div class="when">09/2021 – 09/2022</div><div><h3>Business Consultant · Capgemini, Mumbai</h3><p>SAP order-to-cash for Bayer AG.</p></div></div>
+    <div class="role"><div class="when">02/2024 – 07/2024</div><div><h3>Intern · Infineon Technologies, Munich</h3><p>Market and competitor analyses for 10+ strategy projects; GenAI training for 300+ users, documented in detail in Confluence.</p></div></div>
+    <div class="role"><div class="when">09/2021 – 09/2022</div><div><h3>Business Consultant · Capgemini, Mumbai</h3><p>SAP order-to-cash for Bayer AG: 30+ change requests and 40+ backend jobs; worked with Bayer users in the US across time zones.</p></div></div>
     <div class="role"><div class="when">09/2020 – 08/2021</div><div><h3>Graduate Trainee · Bharat Electronics Limited, Pune</h3><p>Ventilator production during COVID-19; Lean (5S, Kaizen).</p></div></div>
   </div>
 </section>
@@ -268,8 +271,8 @@ nav .links a.active { color: var(--accent); font-weight: 600; }
   <p class="sub">Tools I use in real work.</p>
   <div class="skills">
     <div class="skill"><h3>AI &amp; automation</h3><p>Claude (API, Code, own Skills), ChatGPT, Copilot, AI agents, evals, Make.com, Zapier, Power Automate</p></div>
-    <div class="skill"><h3>Data &amp; integration</h3><p>SQL, REST APIs, Grafana, Power BI, Excel (advanced), Python (basic, AI-assisted), SAP SD</p></div>
-    <div class="skill"><h3>Product &amp; projects</h3><p>Scrum, stage-gate, requirements (BRD, PRD, user stories), roadmaps, business cases, Jira, Confluence, Notion</p></div>
+    <div class="skill"><h3>Data &amp; integration</h3><p>SQL, REST APIs, Grafana, Power BI, Python (basic, AI-assisted), SAP SD, Microsoft 365 (Excel advanced, PowerPoint, Word, Teams)</p></div>
+    <div class="skill"><h3>Product &amp; projects</h3><p>Scrum, Kanban, stage-gate, requirements (BRD, PRD, 30+ user stories), AI-assisted backlog work, roadmaps, business cases, Jira, Confluence, Notion</p></div>
     <div class="skill"><h3>Education &amp; languages</h3><p>M.Sc. Global Foresight and Technology Management, TH Ingolstadt (1.9) · B.E. Mechanical Engineering, Pune · English C1, German B2, Hindi and Marathi native</p></div>
   </div>
 </section>
