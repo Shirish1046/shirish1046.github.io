@@ -19,8 +19,11 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
 /* =========================================================
-   HOW TO EDIT: change the text inside the HTML below.
-   Colors and fonts are set once here in :root.
+   HOW TO EDIT
+   - English text: change it in the HTML below.
+   - German text: change it in the "DE" list in the script at the bottom
+     (same key as the data-i18n="..." attribute in the HTML).
+   - Visitor statistics: put your GoatCounter code into GOATCOUNTER at the bottom.
    ========================================================= */
 :root {
   --bg: #F6F7F9; --surface: #FFFFFF; --ink: #16202E; --muted: #5B6677; --line: #DDE2EA;
@@ -38,15 +41,30 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(-
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 a { color: var(--accent); }
 .wrap { max-width: 980px; margin: 0 auto; }
-nav { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
-nav .wrap { display: flex; gap: 18px; align-items: center; justify-content: space-between; padding-block: 10px; flex-wrap: wrap; }
-nav .name { font-family: var(--display); font-weight: 700; }
-nav .links { display: flex; gap: 16px; flex-wrap: wrap; font-size: .92rem; }
-nav .links a { color: var(--muted); text-decoration: none; }
-nav .links a:hover { color: var(--accent); }
+section, footer { scroll-margin-top: 64px; }
 
+/* ---------- menu ---------- */
+nav { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+nav .wrap { display: flex; gap: 10px 18px; align-items: center; padding-block: 10px; flex-wrap: wrap; }
+nav .name { font-family: var(--display); font-weight: 700; margin-right: auto; }
+nav .links { display: flex; gap: 16px; font-size: .92rem; }
+nav .links a { color: var(--muted); text-decoration: none; }
+nav .links a:hover, nav .links a.active { color: var(--accent); }
+nav .links a.active { font-weight: 600; }
+.tools { display: flex; gap: 6px; align-items: center; }
+.pill { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 4px 10px; font: 600 .8rem var(--body); cursor: pointer; }
+.pill:focus-visible, .filters button:focus-visible, .tag:focus-visible, .more:focus-visible, .totop:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.menu { display: none; }
+@media (max-width: 700px) {
+  .menu { display: inline-block; }
+  nav .links { order: 3; width: 100%; flex-direction: column; gap: 0; max-height: 0; overflow: hidden; transition: max-height .25s ease; }
+  nav.open .links { max-height: 260px; }
+  nav .links a { padding: 10px 2px; border-top: 1px solid var(--line); font-size: 1rem; }
+}
+
+/* ---------- hero ---------- */
 header.hero { padding-block: 56px 40px; display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; }
-@media (max-width: 700px) { header.hero { grid-template-columns: 1fr; } header.hero img { order: -1; } }
+@media (max-width: 700px) { header.hero { grid-template-columns: 1fr; padding-top: 32px; } header.hero img { order: -1; } }
 .eyebrow { font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
 h1 { font-family: var(--display); font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; margin: 8px 0 14px; text-wrap: balance; }
 .lead { font-size: 1.1rem; color: var(--muted); max-width: 60ch; margin: 0 0 22px; }
@@ -56,196 +74,220 @@ h1 { font-family: var(--display); font-size: clamp(2rem, 5vw, 3rem); line-height
 .btn.primary { background: var(--accent); color: var(--surface); }
 .btn.ghost { border: 1px solid var(--line); color: var(--ink); background: var(--surface); }
 .status { display: inline-flex; gap: 8px; align-items: center; font-size: .9rem; color: var(--muted); margin-top: 16px; }
-.status::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--good); }
+.status::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--good); }
 
 section { padding-block: 36px; border-top: 1px solid var(--line); }
 h2 { font-family: var(--display); font-size: 1.6rem; margin: 0 0 6px; }
 .sub { color: var(--muted); margin: 0 0 22px; }
 
+/* ---------- numbers ---------- */
 .numbers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 @media (max-width: 640px) { .numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); } .numbers .num:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 .num { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
 .num b { display: block; font-family: var(--display); font-size: 1.6rem; color: var(--accent); font-variant-numeric: tabular-nums; }
 .num span { font-size: .9rem; color: var(--muted); }
 
-.cases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+/* ---------- case studies ---------- */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.filters button { font: 600 .85rem var(--body); padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.tagnote { display: none; align-items: center; gap: 10px; margin: 0 0 14px; font-size: .9rem; color: var(--muted); }
+.tagnote.on { display: flex; }
+.tagnote b { color: var(--ink); }
+.hint { font-size: .85rem; color: var(--muted); margin: 0 0 16px; }
+.cases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
 @media (max-width: 760px) { .cases { grid-template-columns: minmax(0, 1fr); } }
-.case { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.case { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.case[hidden] { display: none; }
 .case h3 { font-family: var(--display); font-size: 1.15rem; margin: 0; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.tags span { font-size: .75rem; background: var(--accent-soft); color: var(--accent); padding: 2px 8px; border-radius: 999px; font-weight: 600; }
+.tag { font: 600 .75rem var(--body); background: var(--accent-soft); color: var(--accent); padding: 2px 8px; border-radius: 999px; border: 1px solid transparent; cursor: pointer; }
+.tag:hover, .tag.on { border-color: var(--accent); }
+.case .result { font-weight: 600; padding: 10px 12px; border-radius: 8px; background: var(--accent-soft); }
+.more { align-self: flex-start; background: none; border: 0; padding: 0; color: var(--accent); font: 600 .9rem var(--body); cursor: pointer; }
+.more::after { content: " ▾"; }
+.case.open .more::after { content: " ▴"; }
 .case dl { margin: 0; display: grid; gap: 6px; }
+.js .case dl { display: none; }
+.js .case.open dl { display: grid; }
 .case dt { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
 .case dd { margin: 0; }
-.case .result { margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--line); font-weight: 600; }
 
+/* ---------- experience, skills, footer ---------- */
 .timeline { display: grid; gap: 14px; }
 .role { display: grid; grid-template-columns: 170px 1fr; gap: 16px; }
 @media (max-width: 600px) { .role { grid-template-columns: 1fr; gap: 2px; } }
 .role .when { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
 .role h3 { margin: 0; font-size: 1.02rem; }
 .role p { margin: 2px 0 0; color: var(--muted); font-size: .95rem; }
-
 .skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 @media (max-width: 640px) { .skills { grid-template-columns: minmax(0, 1fr); } }
 .skill { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
 .skill h3 { margin: 0 0 6px; font-size: 1rem; }
 .skill p { margin: 0; color: var(--muted); font-size: .95rem; }
-
 footer { padding-block: 36px 56px; border-top: 1px solid var(--line); }
 .contact { display: flex; flex-wrap: wrap; gap: 10px 24px; }
 .small { font-size: .85rem; color: var(--muted); margin-top: 18px; }
+.privacy { display: none; }
+.privacy.on { display: block; }
 
 /* ---------- dynamic parts ---------- */
 .progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--accent); z-index: 10; }
-nav .links a.active { color: var(--accent); font-weight: 600; }
 .rotate { color: var(--accent); white-space: nowrap; border-right: 3px solid var(--accent); padding-right: 2px; }
 .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
 .js .reveal.in { opacity: 1; transform: none; }
 .case, .num, .skill { transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
 .case:hover, .num:hover, .skill:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 8px 24px -12px rgba(0,0,0,.25); }
-.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
-.filters button { font: 600 .85rem var(--body); padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; }
-.filters button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
-.filters button:focus-visible, .theme:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.case[hidden] { display: none; }
-.theme { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 4px 10px; font: 600 .8rem var(--body); cursor: pointer; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .js .reveal { opacity: 1; transform: none; transition: none; } .case, .num, .skill { transition: none; } .rotate { border-right: 0; } }
+.totop { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); z-index: 6;
+  width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--accent); font: 700 1.2rem var(--body);
+  cursor: pointer; box-shadow: 0 6px 18px -8px rgba(0,0,0,.35); opacity: 0; pointer-events: none; transform: translateY(10px); transition: opacity .25s ease, transform .25s ease; }
+.totop.show { opacity: 1; pointer-events: auto; transform: none; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .js .reveal { opacity: 1; transform: none; transition: none; }
+  .case, .num, .skill, .totop, nav .links { transition: none; } .rotate { border-right: 0; } }
 </style>
 </head>
 <body>
 
 <div class="progress" id="progress"></div>
-<nav><div class="wrap">
+<nav id="nav"><div class="wrap">
   <span class="name">Shirish Pisal</span>
-  <div class="links"><a href="#work">Case studies</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark mode">◐ Theme</button></div>
+  <div class="links" id="links">
+    <a href="#work" data-i18n="nav1">Case studies</a><a href="#experience" data-i18n="nav2">Experience</a><a href="#skills" data-i18n="nav3">Skills</a><a href="#contact" data-i18n="nav4">Contact</a>
+  </div>
+  <div class="tools">
+    <button class="pill" id="lang" type="button" aria-label="Deutsch / English">DE</button>
+    <button class="pill" id="theme" type="button" aria-label="Switch light or dark mode"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" style="vertical-align:-2px"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+    <button class="pill menu" id="menu" type="button" aria-expanded="false" aria-controls="links" data-i18n="menu">☰ Menu</button>
+  </div>
 </div></nav>
 
 <div class="wrap">
 
-<!-- ===== HERO: edit your headline, intro and availability here ===== -->
+<!-- ===== HERO ===== -->
 <header class="hero">
   <div>
-    <div class="eyebrow">Founder's Office · Product &amp; Projects · AI Automation</div>
-    <h1>I turn messy problems into <span class="rotate" id="rotate">processes</span><br>that people use every day.</h1>
-    <p class="lead">Mechanical engineer with an M.Sc. in Technology Management. I have worked in a Munich deep-tech startup, at Infineon, Valeo and Capgemini: steering projects across teams, leading customer implementations, building reporting and business cases, and building AI agents and automations myself.</p>
+    <div class="eyebrow" data-i18n="eyebrow">Founder's Office · Product &amp; Projects · AI Automation</div>
+    <h1 id="h1">I turn messy problems into <span class="rotate" id="rotate">processes</span><br>that people use every day.</h1>
+    <p class="lead" data-i18n="lead">Mechanical engineer with an M.Sc. in Technology Management. I have worked in a Munich deep-tech startup, at Infineon, Valeo and Capgemini: steering projects across teams, leading customer implementations, building reporting and business cases, and building AI agents and automations myself.</p>
     <div class="btns">
-      <a class="btn primary" href="mailto:shirish.pisal@gmail.com">Email me</a>
+      <a class="btn primary" href="mailto:shirish.pisal@gmail.com" data-i18n="mail">Email me</a>
       <a class="btn ghost" href="https://www.linkedin.com/in/shirishpisal" target="_blank" rel="noopener">LinkedIn</a>
     </div>
-    <div class="status">Available from 1 December 2026 · Based in Ingolstadt, open to relocation</div>
+    <div class="status" data-i18n="status">Available from 1 December 2026 · Based in Ingolstadt, open to relocation</div>
   </div>
   <img src="photo.jpg" alt="Portrait of Shirish Pisal">
 </header>
 
 <!-- ===== KEY NUMBERS ===== -->
 <section>
-  <h2>In numbers</h2>
-  <p class="sub">Results from real projects, not slides.</p>
+  <h2 data-i18n="numH">In numbers</h2>
+  <p class="sub" data-i18n="numSub">Results from real projects, not slides.</p>
   <div class="numbers">
-    <div class="num"><b>1 week → 1 day</b><span>with an AI knowledge base I built</span></div>
-    <div class="num"><b>2 weeks → 1 hour</b><span>to prepare investor reporting</span></div>
-    <div class="num"><b data-count="8">8</b><span>customer installations taken to go-live</span></div>
-    <div class="num"><b data-count="30" data-suffix="+">30+</b><span>SAP change requests for Bayer AG, from requirement to production</span></div>
-    <div class="num"><b data-count="20" data-suffix="+ teams">20+ teams</b><span>in 4 countries aligned for a global rollout</span></div>
-    <div class="num"><b data-count="300" data-suffix="+">300+</b><span>employees trained on using GenAI safely</span></div>
-    <div class="num"><b data-count="30" data-suffix="+">30+</b><span>Jira user stories with acceptance criteria for a global rollout</span></div>
-    <div class="num"><b data-count="40" data-suffix="+">40+</b><span>SAP backend jobs that process orders and deliveries automatically</span></div>
-    <div class="num"><b data-count="16">16</b><span>people in 3 Scrum teams I ran as Scrum Master (2-week sprints)</span></div>
+    <div class="num"><b data-i18n="n1b">1 week → 1 day</b><span data-i18n="n1">with an AI knowledge base I built</span></div>
+    <div class="num"><b data-i18n="n2b">2 weeks → 1 hour</b><span data-i18n="n2">to prepare investor reporting</span></div>
+    <div class="num"><b data-count="8">8</b><span data-i18n="n3">customer installations taken to go-live</span></div>
+    <div class="num"><b data-count="30" data-suffix="+">30+</b><span data-i18n="n4">SAP change requests for Bayer AG, from requirement to production</span></div>
+    <div class="num"><b data-count="20" data-suffix="+ teams" data-suffix-de="+ Teams">20+ teams</b><span data-i18n="n5">in 4 countries aligned for a global rollout</span></div>
+    <div class="num"><b data-count="300" data-suffix="+">300+</b><span data-i18n="n6">employees trained on using GenAI safely</span></div>
+    <div class="num"><b data-count="30" data-suffix="+">30+</b><span data-i18n="n7">Jira user stories with acceptance criteria for a global rollout</span></div>
+    <div class="num"><b data-count="40" data-suffix="+">40+</b><span data-i18n="n8">SAP backend jobs that process orders and deliveries automatically</span></div>
+    <div class="num"><b data-count="16">16</b><span data-i18n="n9">people in 3 Scrum teams I ran as Scrum Master (2-week sprints)</span></div>
   </div>
 </section>
 
 <!-- ===== CASE STUDIES: copy one <article> block to add a new project ===== -->
 <section id="work">
-  <h2>Case studies</h2>
-  <p class="sub">What the problem was, what I built and what changed.</p>
+  <h2 data-i18n="casesH">Case studies</h2>
+  <p class="sub" data-i18n="casesSub">What the problem was, what I built and what changed.</p>
   <div class="filters" role="group" aria-label="Filter case studies">
-    <button type="button" data-filter="all" aria-pressed="true">All</button>
-    <button type="button" data-filter="ai" aria-pressed="false">AI &amp; automation</button>
-    <button type="button" data-filter="data" aria-pressed="false">Data &amp; reporting</button>
-    <button type="button" data-filter="delivery" aria-pressed="false">Projects &amp; delivery</button>
-    <button type="button" data-filter="strategy" aria-pressed="false">Strategy &amp; consulting</button>
+    <button type="button" data-filter="all" aria-pressed="true" data-i18n="f1">All</button>
+    <button type="button" data-filter="ai" aria-pressed="false" data-i18n="f2">AI &amp; automation</button>
+    <button type="button" data-filter="data" aria-pressed="false" data-i18n="f3">Data &amp; reporting</button>
+    <button type="button" data-filter="delivery" aria-pressed="false" data-i18n="f4">Projects &amp; delivery</button>
+    <button type="button" data-filter="strategy" aria-pressed="false" data-i18n="f5">Strategy &amp; consulting</button>
   </div>
+  <p class="hint" data-i18n="hint">Tip: click a tool tag (e.g. Jira or Power BI) to see every project that used it.</p>
+  <div class="tagnote" id="tagnote" aria-live="polite"><span><span data-i18n="tagShow">Projects using</span> <b id="tagname"></b></span><button class="pill" id="tagclear" type="button" data-i18n="tagClear">✕ Show all</button></div>
   <div class="cases">
 
     <article class="case" data-cat="ai">
-      <h3>AI knowledge base for the whole company</h3>
-      <div class="tags"><span>Claude API</span><span>Notion API</span><span>Python</span><span>Evals</span></div>
+      <h3 data-i18n="c1h">AI knowledge base for the whole company</h3>
+      <div class="tags"><button type="button" class="tag">Claude API</button><button type="button" class="tag">Notion API</button><button type="button" class="tag">Python</button><button type="button" class="tag">Evals</button></div>
+      <div class="result" data-i18n="c1r">Result: one week of work cut to one day; used across the company.</div>
       <dl>
-        <dt>Problem</dt><dd>Knowledge was spread across Notion and documents; a recurring research and knowledge task took about a week.</dd>
-        <dt>What I built</dt><dd>Researched options and made the build-vs-buy case; built a structured knowledge library and a Python sync script (with Claude Code) that detects changes; wrote test cases to check the AI's answers; ran a pilot, then rolled it out to everyone.</dd>
+        <dt data-i18n="dtP">Problem</dt><dd data-i18n="c1p">Knowledge was spread across Notion and documents; a recurring research and knowledge task took about a week.</dd>
+        <dt data-i18n="dtB">What I built</dt><dd data-i18n="c1b">Researched options and made the build-vs-buy case; built a structured knowledge library and a Python sync script (with Claude Code) that detects changes; wrote test cases to check the AI's answers; ran a pilot, then rolled it out to everyone.</dd>
       </dl>
-      <div class="result">Result: one week of work cut to one day; used across the company.</div>
     </article>
 
     <article class="case" data-cat="ai">
-      <h3>AI agents in everyday work</h3>
-      <div class="tags"><span>Notion AI</span><span>Make.com</span><span>Claude Skills</span></div>
+      <h3 data-i18n="c2h">AI agents in everyday work</h3>
+      <div class="tags"><button type="button" class="tag">Notion AI</button><button type="button" class="tag">Make.com</button><button type="button" class="tag">Claude Skills</button></div>
+      <div class="result" data-i18n="c2r">Result: used daily by several teams; consistent quality on repeated tasks.</div>
       <dl>
-        <dt>Problem</dt><dd>Filling in templates, updating meeting notes and pulling figures from documents cost the teams time every week.</dd>
-        <dt>What I built</dt><dd>Notion agents that fill templates and update meeting notes; a Make.com agent that pulls data from different documents to keep figures current; my own Claude Skills with fact bases, rules and automatic checks.</dd>
+        <dt data-i18n="dtP">Problem</dt><dd data-i18n="c2p">Filling in templates, updating meeting notes and pulling figures from documents cost the teams time every week.</dd>
+        <dt data-i18n="dtB">What I built</dt><dd data-i18n="c2b">Notion agents that fill templates and update meeting notes; a Make.com agent that pulls data from different documents to keep figures current; my own Claude Skills with fact bases, rules and automatic checks.</dd>
       </dl>
-      <div class="result">Result: used daily by several teams; consistent quality on repeated tasks.</div>
     </article>
 
     <article class="case" data-cat="data ai">
-      <h3>Automated reporting for leadership and investors</h3>
-      <div class="tags"><span>Grafana</span><span>SQL</span><span>REST API</span><span>Pipedrive</span></div>
+      <h3 data-i18n="c3h">Automated reporting for leadership and investors</h3>
+      <div class="tags"><button type="button" class="tag">Grafana</button><button type="button" class="tag">SQL</button><button type="button" class="tag">REST API</button><button type="button" class="tag">Pipedrive</button></div>
+      <div class="result" data-i18n="c3r">Result: reporting prep cut from two weeks to one hour.</div>
       <dl>
-        <dt>Problem</dt><dd>Preparing investor slides with current figures took around two weeks, and some metrics did not add up.</dd>
-        <dt>What I built</dt><dd>Live dashboards for sales funnel, hiring, machine throughput and test data, with Pipedrive connected via REST API; a monthly KPI reporting routine; checked the metrics against SQL and found the data gaps (missing tags) behind wrong numbers.</dd>
+        <dt data-i18n="dtP">Problem</dt><dd data-i18n="c3p">Preparing investor slides with current figures took around two weeks, and some metrics did not add up.</dd>
+        <dt data-i18n="dtB">What I built</dt><dd data-i18n="c3b">Live dashboards for sales funnel, hiring, machine throughput and test data, with Pipedrive connected via REST API; a monthly KPI reporting routine; checked the metrics against SQL and found the data gaps (missing tags) behind wrong numbers.</dd>
       </dl>
-      <div class="result">Result: reporting prep cut from two weeks to one hour.</div>
     </article>
 
     <article class="case" data-cat="delivery">
-      <h3>Customer implementations to go-live</h3>
-      <div class="tags"><span>Kick-offs</span><span>Requirements</span><span>SOPs</span><span>Suppliers</span></div>
+      <h3 data-i18n="c4h">Customer implementations to go-live</h3>
+      <div class="tags"><button type="button" class="tag">Kick-offs</button><button type="button" class="tag">Requirements</button><button type="button" class="tag">SOPs</button><button type="button" class="tag">Suppliers</button></div>
+      <div class="result" data-i18n="c4r">Result: 8 installations for 2 customers coordinated through to go-live.</div>
       <dl>
-        <dt>Problem</dt><dd>AI-based machines had to go live at customer sites on time, with many teams, suppliers and open questions involved.</dd>
-        <dt>What I built</dt><dd>Ran customer kick-offs, gathered requirements on site, did installations myself, coordinated orders and suppliers, tracked time to go-live per site and wrote customer SOPs with the operations team for the handover.</dd>
+        <dt data-i18n="dtP">Problem</dt><dd data-i18n="c4p">AI-based machines had to go live at customer sites on time, with many teams, suppliers and open questions involved.</dd>
+        <dt data-i18n="dtB">What I built</dt><dd data-i18n="c4b">Ran customer kick-offs, gathered requirements on site, did installations myself, coordinated orders and suppliers, tracked time to go-live per site and wrote customer SOPs with the operations team for the handover.</dd>
       </dl>
-      <div class="result">Result: 8 installations for 2 customers coordinated through to go-live.</div>
     </article>
 
     <article class="case" data-cat="delivery">
-      <h3>A development process the team actually uses</h3>
-      <div class="tags"><span>Stage-gate</span><span>Scrum</span><span>Product ownership</span></div>
+      <h3 data-i18n="c5h">A development process the team actually uses</h3>
+      <div class="tags"><button type="button" class="tag">Stage-gate</button><button type="button" class="tag">Scrum</button><button type="button" class="tag">Product ownership</button></div>
+      <div class="result" data-i18n="c5r">Result: clear scope, milestones and one backlog for three teams.</div>
       <dl>
-        <dt>Problem</dt><dd>A fast-moving R&amp;D team needed structure without bureaucracy, and the next machine generation needed a clear scope.</dd>
-        <dt>What I built</dt><dd>A 7-phase process from requirement to rollout with a milestone per phase, used on a customer project; split the next generation into an MVP and two follow-up versions; Scrum Master for hardware, software and data teams (16 people).</dd>
+        <dt data-i18n="dtP">Problem</dt><dd data-i18n="c5p">A fast-moving R&amp;D team needed structure without bureaucracy, and the next machine generation needed a clear scope.</dd>
+        <dt data-i18n="dtB">What I built</dt><dd data-i18n="c5b">A 7-phase process from requirement to rollout with a milestone per phase, used on a customer project; split the next generation into an MVP and two follow-up versions; Scrum Master for hardware, software and data teams (16 people).</dd>
       </dl>
-      <div class="result">Result: clear scope, milestones and one backlog for three teams.</div>
     </article>
 
     <article class="case" data-cat="strategy delivery">
-      <h3>SAP change requests for Bayer AG</h3>
-      <div class="tags"><span>SAP SD</span><span>Order-to-cash</span><span>Consulting</span></div>
+      <h3 data-i18n="c6h">SAP change requests for Bayer AG</h3>
+      <div class="tags"><button type="button" class="tag">SAP SD</button><button type="button" class="tag">Order-to-cash</button><button type="button" class="tag">Consulting</button></div>
+      <div class="result" data-i18n="c6r">Result: 30+ change requests delivered and 40+ backend jobs built.</div>
       <dl>
-        <dt>Problem</dt><dd>Bayer's order-to-cash processes needed changes, including a new plant setup and customer master data.</dd>
-        <dt>What I built</dt><dd>Gathered requirements from Bayer stakeholders, implemented the changes in development myself and took them through quality checks to production; built backend jobs that process orders and deliveries automatically.</dd>
+        <dt data-i18n="dtP">Problem</dt><dd data-i18n="c6p">Bayer's order-to-cash processes needed changes, including a new plant setup and customer master data.</dd>
+        <dt data-i18n="dtB">What I built</dt><dd data-i18n="c6b">Gathered requirements from Bayer stakeholders, including users in the US, implemented the changes in development myself and took them through quality checks to production; built backend jobs that process orders and deliveries automatically.</dd>
       </dl>
-      <div class="result">Result: 30+ change requests delivered and 40+ backend jobs built.</div>
     </article>
 
     <article class="case" data-cat="delivery data">
-      <h3>Global platform rollout at Infineon</h3>
-      <div class="tags"><span>Jira</span><span>Confluence</span><span>Power BI</span><span>UAT</span></div>
+      <h3 data-i18n="c7h">Global platform rollout at Infineon</h3>
+      <div class="tags"><button type="button" class="tag">Jira</button><button type="button" class="tag">Confluence</button><button type="button" class="tag">Power BI</button><button type="button" class="tag">UAT</button></div>
+      <div class="result" data-i18n="c7r">Result: 20+ teams in the USA, China, India and Germany; 200+ users onboarded; 30+ user stories delivered.</div>
       <dl>
-        <dt>Problem</dt><dd>A product innovation platform had to be rolled out to product teams on three continents.</dd>
-        <dt>What I built</dt><dd>Wrote 30+ Jira user stories with acceptance criteria and linked them back to requirements in Confluence, created the user onboarding in Confluence, ran UAT and release planning with IT, managed access for users and built Power BI dashboards on rollout coverage and product KPIs.</dd>
+        <dt data-i18n="dtP">Problem</dt><dd data-i18n="c7p">A product innovation platform had to be rolled out to product teams on three continents.</dd>
+        <dt data-i18n="dtB">What I built</dt><dd data-i18n="c7b">Wrote 30+ Jira user stories with acceptance criteria and linked them back to requirements in Confluence, created the user onboarding in Confluence, ran UAT and release planning with IT, managed access for users and built Power BI dashboards on rollout coverage and product KPIs.</dd>
       </dl>
-      <div class="result">Result: 20+ teams in the USA, China, India and Germany; 200+ users onboarded; 30+ user stories delivered.</div>
     </article>
 
     <article class="case" data-cat="strategy">
-      <h3>Decision criteria for innovation at Valeo</h3>
-      <div class="tags"><span>Master's thesis</span><span>BPMN</span><span>TRL</span></div>
+      <h3 data-i18n="c8h">Decision criteria for innovation at Valeo</h3>
+      <div class="tags"><button type="button" class="tag">Master's thesis</button><button type="button" class="tag">BPMN</button><button type="button" class="tag">TRL</button></div>
+      <div class="result" data-i18n="c8r">Result: a steering committee that makes real portfolio decisions.</div>
       <dl>
-        <dt>Problem</dt><dd>Management needed a clear way to decide which innovations to pursue, and how.</dd>
-        <dt>What I built</dt><dd>An Idea-to-Launch process in BPMN with milestones and a steering committee; company-specific decision criteria, applied to 50+ technologies and 25+ business models.</dd>
+        <dt data-i18n="dtP">Problem</dt><dd data-i18n="c8p">Management needed a clear way to decide which innovations to pursue, and how.</dd>
+        <dt data-i18n="dtB">What I built</dt><dd data-i18n="c8b">An Idea-to-Launch process in BPMN with milestones and a steering committee; company-specific decision criteria, applied to 50+ technologies and 25+ business models.</dd>
       </dl>
-      <div class="result">Result: a steering committee that makes real portfolio decisions.</div>
     </article>
 
   </div>
@@ -253,27 +295,27 @@ nav .links a.active { color: var(--accent); font-weight: 600; }
 
 <!-- ===== EXPERIENCE ===== -->
 <section id="experience">
-  <h2>Experience</h2>
-  <p class="sub">Full details in my CV, available on request.</p>
+  <h2 data-i18n="expH">Experience</h2>
+  <p class="sub" data-i18n="expSub">Full details in my CV, available on request.</p>
   <div class="timeline">
-    <div class="role"><div class="when">04/2026 – 11/2026</div><div><h3>Founder's Associate to the CTO · Omegga GmbH, Munich</h3><p>Deep-tech startup (AI-based machines). Strategic projects, customer implementations, reporting, AI and automation, Scrum Master.</p></div></div>
-    <div class="role"><div class="when">06/2025 – 03/2026</div><div><h3>Working Student · Infineon Technologies, Munich</h3><p>Global rollout of a product innovation platform: 30+ Jira user stories, user onboarding in Confluence, UAT and Power BI dashboards; calls with US teams.</p></div></div>
-    <div class="role"><div class="when">09/2024 – 02/2025</div><div><h3>Master's Thesis · Valeo, Herzogenaurach</h3><p>Idea-to-Launch process and decision criteria for innovation.</p></div></div>
-    <div class="role"><div class="when">02/2024 – 07/2024</div><div><h3>Intern · Infineon Technologies, Munich</h3><p>Market and competitor analyses for 10+ strategy projects; GenAI training for 300+ users, documented in detail in Confluence.</p></div></div>
-    <div class="role"><div class="when">09/2021 – 09/2022</div><div><h3>Business Consultant · Capgemini, Mumbai</h3><p>SAP order-to-cash for Bayer AG: 30+ change requests and 40+ backend jobs; worked with Bayer users in the US across time zones.</p></div></div>
-    <div class="role"><div class="when">09/2020 – 08/2021</div><div><h3>Graduate Trainee · Bharat Electronics Limited, Pune</h3><p>Ventilator production during COVID-19; Lean (5S, Kaizen).</p></div></div>
+    <div class="role"><div class="when">04/2026 – 11/2026</div><div><h3>Founder's Associate to the CTO · Omegga GmbH, <span data-i18n="munich">Munich</span></h3><p data-i18n="r1">Deep-tech startup (AI-based machines). Strategic projects, customer implementations, reporting, AI and automation, Scrum Master.</p></div></div>
+    <div class="role"><div class="when">06/2025 – 03/2026</div><div><h3><span data-i18n="ws">Working Student</span> · Infineon Technologies, <span data-i18n="munich">Munich</span></h3><p data-i18n="r2">Global rollout of a product innovation platform: 30+ Jira user stories, user onboarding in Confluence, UAT and Power BI dashboards; calls with US teams.</p></div></div>
+    <div class="role"><div class="when">09/2024 – 02/2025</div><div><h3><span data-i18n="thesis">Master's Thesis</span> · Valeo, Herzogenaurach</h3><p data-i18n="r3">Idea-to-Launch process and decision criteria for innovation.</p></div></div>
+    <div class="role"><div class="when">02/2024 – 07/2024</div><div><h3><span data-i18n="intern">Intern</span> · Infineon Technologies, <span data-i18n="munich">Munich</span></h3><p data-i18n="r4">Market and competitor analyses for 10+ strategy projects; GenAI training for 300+ users, documented in detail in Confluence.</p></div></div>
+    <div class="role"><div class="when">09/2021 – 09/2022</div><div><h3>Business Consultant · Capgemini, Mumbai</h3><p data-i18n="r5">SAP order-to-cash for Bayer AG: 30+ change requests and 40+ backend jobs; worked with Bayer users in the US across time zones.</p></div></div>
+    <div class="role"><div class="when">09/2020 – 08/2021</div><div><h3>Graduate Trainee · Bharat Electronics Limited, Pune</h3><p data-i18n="r6">Ventilator production during COVID-19; Lean (5S, Kaizen).</p></div></div>
   </div>
 </section>
 
 <!-- ===== SKILLS ===== -->
 <section id="skills">
-  <h2>Skills</h2>
-  <p class="sub">Tools I use in real work.</p>
+  <h2 data-i18n="skH">Skills</h2>
+  <p class="sub" data-i18n="skSub">Tools I use in real work.</p>
   <div class="skills">
-    <div class="skill"><h3>AI &amp; automation</h3><p>Claude (API, Code, own Skills), ChatGPT, Copilot, AI agents, evals, Make.com, Zapier, Power Automate</p></div>
-    <div class="skill"><h3>Data &amp; integration</h3><p>SQL, REST APIs, Grafana, Power BI, Python (basic, AI-assisted), SAP SD, Microsoft 365 (Excel advanced, PowerPoint, Word, Teams)</p></div>
-    <div class="skill"><h3>Product &amp; projects</h3><p>Scrum, Kanban, stage-gate, requirements (BRD, PRD, 30+ user stories), AI-assisted backlog work, roadmaps, business cases, Jira, Confluence, Notion</p></div>
-    <div class="skill"><h3>Education &amp; languages</h3><p>M.Sc. Global Foresight and Technology Management, TH Ingolstadt (1.9) · B.E. Mechanical Engineering, Pune · English C1, German B2, Hindi and Marathi native</p></div>
+    <div class="skill"><h3 data-i18n="s1h">AI &amp; automation</h3><p data-i18n="s1">Claude (API, Code, own Skills), ChatGPT, Copilot, AI agents, evals, Make.com, Zapier, Power Automate</p></div>
+    <div class="skill"><h3 data-i18n="s2h">Data &amp; integration</h3><p data-i18n="s2">SQL, REST APIs, Grafana, Power BI, Python (basic, AI-assisted), SAP SD, Microsoft 365 (Excel advanced, PowerPoint, Word, Teams)</p></div>
+    <div class="skill"><h3 data-i18n="s3h">Product &amp; projects</h3><p data-i18n="s3">Scrum, Kanban, stage-gate, requirements (BRD, PRD, 30+ user stories), AI-assisted backlog work, roadmaps, business cases, Jira, Confluence, Notion</p></div>
+    <div class="skill"><h3 data-i18n="s4h">Education &amp; languages</h3><p data-i18n="s4">M.Sc. Global Foresight and Technology Management, TH Ingolstadt (1.9) · B.E. Mechanical Engineering, Pune · English C1, German B2, Hindi and Marathi native</p></div>
   </div>
 </section>
 
@@ -281,49 +323,169 @@ nav .links a.active { color: var(--accent); font-weight: 600; }
 
 <!-- ===== CONTACT ===== -->
 <footer id="contact"><div class="wrap">
-  <h2>Contact</h2>
-  <p class="sub">Happy to talk through any of these projects and how I would approach yours.</p>
+  <h2 data-i18n="ctH">Contact</h2>
+  <p class="sub" data-i18n="ctSub">Happy to talk through any of these projects and how I would approach yours.</p>
   <div class="contact">
-    <span>Email: <a href="mailto:shirish.pisal@gmail.com">shirish.pisal@gmail.com</a></span>
+    <span><span data-i18n="email">Email</span>: <a href="mailto:shirish.pisal@gmail.com">shirish.pisal@gmail.com</a></span>
     <span>LinkedIn: <a href="https://www.linkedin.com/in/shirishpisal" target="_blank" rel="noopener">linkedin.com/in/shirishpisal</a></span>
   </div>
+  <p class="small privacy" id="privacy" data-i18n="privacy">Privacy: this site counts visits with GoatCounter. It sets no cookies and stores no personal data; only anonymous page views are counted.</p>
   <p class="small">© 2026 Shirish Vishwas Pisal</p>
 </div></footer>
 
+<button class="totop" id="totop" type="button" aria-label="Back to top">↑</button>
 
 <script>
 /* Small, safe enhancements. The page works fully without them. */
 (function () {
+  /* ---- Visitor statistics: create a free account at goatcounter.com and put your code here, e.g. 'shirish' ---- */
+  var GOATCOUNTER = '';
+
   var root = document.documentElement; root.classList.add('js');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
 
-  // Theme toggle (remembered on this device)
-  try { var t = localStorage.getItem('theme'); if (t) root.setAttribute('data-theme', t); } catch (e) {}
+  // ---- German texts (key = data-i18n in the HTML) ----
+  var DE = {
+    nav1: 'Projekte', nav2: 'Erfahrung', nav3: 'Kenntnisse', nav4: 'Kontakt', menu: '☰ Menü',
+    eyebrow: 'Founder’s Office · Produkt &amp; Projekte · KI-Automatisierung',
+    lead: 'Maschinenbauingenieur mit M.Sc. in Technologiemanagement. Ich habe in einem Münchner Deep-Tech-Startup, bei Infineon, Valeo und Capgemini gearbeitet: Projekte über Teams hinweg gesteuert, Kundenimplementierungen geleitet, Reporting und Business Cases aufgebaut und KI-Agenten und Automatisierungen selbst gebaut.',
+    mail: 'E-Mail schreiben', status: 'Verfügbar ab 1. Dezember 2026 · Wohnhaft in Ingolstadt, offen für einen Umzug',
+    numH: 'In Zahlen', numSub: 'Ergebnisse aus echten Projekten, nicht aus Folien.',
+    n1b: '1 Woche → 1 Tag', n1: 'mit einer KI-Wissensdatenbank, die ich gebaut habe',
+    n2b: '2 Wochen → 1 Stunde', n2: 'für die Vorbereitung des Investoren-Reportings',
+    n3: 'Kundeninstallationen bis zum Go-live', n4: 'SAP Change Requests für die Bayer AG, von der Anforderung bis in die Produktion',
+    n5: 'in 4 Ländern für einen globalen Rollout abgestimmt', n6: 'Mitarbeitende im sicheren Umgang mit GenAI geschult',
+    n7: 'Jira User Stories mit Akzeptanzkriterien für einen globalen Rollout', n8: 'SAP-Hintergrundjobs, die Aufträge und Lieferungen automatisch verarbeiten',
+    n9: 'Personen in 3 Scrum-Teams, die ich als Scrum Master begleitet habe (2-Wochen-Sprints)',
+    casesH: 'Projekte', casesSub: 'Was das Problem war, was ich gebaut habe und was sich verändert hat.',
+    f1: 'Alle', f2: 'KI &amp; Automatisierung', f3: 'Daten &amp; Reporting', f4: 'Projekte &amp; Umsetzung', f5: 'Strategie &amp; Beratung',
+    hint: 'Tipp: Klicken Sie auf ein Tool (z. B. Jira oder Power BI), um alle Projekte damit zu sehen.',
+    tagShow: 'Projekte mit', tagClear: '✕ Alle zeigen', more: 'Details', less: 'Weniger',
+    dtP: 'Problem', dtB: 'Was ich gebaut habe',
+    c1h: 'KI-Wissensdatenbank für das ganze Unternehmen', c1r: 'Ergebnis: eine Woche Arbeit auf einen Tag reduziert; im ganzen Unternehmen genutzt.',
+    c1p: 'Wissen war über Notion und Dokumente verteilt; eine wiederkehrende Recherche- und Wissensaufgabe dauerte etwa eine Woche.',
+    c1b: 'Optionen recherchiert und die Make-or-Buy-Entscheidung vorbereitet; eine strukturierte Wissensbibliothek und ein Python-Sync-Skript (mit Claude Code) gebaut, das Änderungen erkennt; Testfälle geschrieben, um die Antworten der KI zu prüfen; erst ein Pilot, dann Rollout für alle.',
+    c2h: 'KI-Agenten im Arbeitsalltag', c2r: 'Ergebnis: täglich von mehreren Teams genutzt; gleichbleibende Qualität bei wiederkehrenden Aufgaben.',
+    c2p: 'Vorlagen ausfüllen, Meeting-Notizen aktualisieren und Zahlen aus Dokumenten zusammentragen kostete die Teams jede Woche Zeit.',
+    c2b: 'Notion-Agenten, die Vorlagen ausfüllen und Meeting-Notizen aktualisieren; ein Make.com-Agent, der Daten aus verschiedenen Dokumenten holt und Zahlen aktuell hält; eigene Claude Skills mit Faktenbasis, Regeln und automatischen Prüfungen.',
+    c3h: 'Automatisiertes Reporting für Geschäftsführung und Investoren', c3r: 'Ergebnis: Vorbereitung des Reportings von zwei Wochen auf eine Stunde verkürzt.',
+    c3p: 'Investorenfolien mit aktuellen Zahlen vorzubereiten dauerte etwa zwei Wochen, und einige Kennzahlen gingen nicht auf.',
+    c3b: 'Live-Dashboards für Vertriebspipeline, Recruiting, Maschinendurchsatz und Testdaten, mit Pipedrive per REST API angebunden; monatliches KPI-Reporting; Kennzahlen gegen SQL geprüft und die Datenlücken (fehlende Tags) hinter falschen Zahlen gefunden.',
+    c4h: 'Kundenimplementierungen bis zum Go-live', c4r: 'Ergebnis: 8 Installationen bei 2 Kunden bis zum Go-live koordiniert.',
+    c4p: 'KI-basierte Maschinen mussten pünktlich beim Kunden live gehen, mit vielen Teams, Lieferanten und offenen Fragen.',
+    c4b: 'Kick-offs beim Kunden durchgeführt, Anforderungen vor Ort aufgenommen, Installationen selbst durchgeführt, Bestellungen und Lieferanten koordiniert, die Zeit bis zum Go-live je Standort verfolgt und SOPs für die Übergabe mit dem Operations-Team geschrieben.',
+    c5h: 'Ein Entwicklungsprozess, den das Team wirklich nutzt', c5r: 'Ergebnis: klarer Scope, Meilensteine und ein Backlog für drei Teams.',
+    c5p: 'Ein schnelles F&amp;E-Team brauchte Struktur ohne Bürokratie, und die nächste Maschinengeneration brauchte einen klaren Scope.',
+    c5b: 'Ein Prozess mit 7 Phasen von der Anforderung bis zum Rollout mit einem Meilenstein je Phase, angewendet in einem Kundenprojekt; die nächste Generation in ein MVP und zwei Folgeversionen aufgeteilt; Scrum Master für Hardware-, Software- und Data-Team (16 Personen).',
+    c6h: 'SAP Change Requests für die Bayer AG', c6r: 'Ergebnis: 30+ Change Requests umgesetzt und 40+ Hintergrundjobs gebaut.',
+    c6p: 'Die Order-to-Cash-Prozesse von Bayer brauchten Änderungen, u. a. den Aufbau eines neuen Werks und Kundenstammdaten.',
+    c6b: 'Anforderungen mit Stakeholdern von Bayer abgestimmt, auch mit Anwendern in den USA, die Änderungen selbst in der Entwicklung umgesetzt und über die Qualitätsprüfung in die Produktion gebracht; Hintergrundjobs gebaut, die Aufträge und Lieferungen automatisch verarbeiten.',
+    c7h: 'Globaler Plattform-Rollout bei Infineon', c7r: 'Ergebnis: 20+ Teams in den USA, China, Indien und Deutschland; 200+ Nutzer:innen ongeboardet; 30+ User Stories umgesetzt.',
+    c7p: 'Eine Plattform für Produktinnovation musste für Produktteams auf drei Kontinenten eingeführt werden.',
+    c7b: '30+ Jira User Stories mit Akzeptanzkriterien geschrieben und in Confluence mit den Anforderungen verknüpft, das Onboarding der Nutzer:innen in Confluence erstellt, UAT und Releaseplanung mit der IT durchgeführt, Zugriffsrechte verwaltet und Power-BI-Dashboards zu Rollout und Produkt-KPIs gebaut.',
+    c8h: 'Entscheidungskriterien für Innovation bei Valeo', c8r: 'Ergebnis: ein Steuerungskreis, der echte Portfolio-Entscheidungen trifft.',
+    c8p: 'Das Management brauchte einen klaren Weg, um zu entscheiden, welche Innovationen verfolgt werden und wie.',
+    c8b: 'Ein Idea-to-Launch-Prozess in BPMN mit Meilensteinen und Steuerungskreis; unternehmensspezifische Entscheidungskriterien, angewendet auf 50+ Technologien und 25+ Geschäftsmodelle.',
+    expH: 'Erfahrung', expSub: 'Alle Details in meinem Lebenslauf, gern auf Anfrage.',
+    munich: 'München', ws: 'Werkstudent', thesis: 'Masterarbeit', intern: 'Praktikant',
+    r1: 'Deep-Tech-Startup (KI-basierte Maschinen). Strategische Projekte, Kundenimplementierungen, Reporting, KI und Automatisierung, Scrum Master.',
+    r2: 'Globaler Rollout einer Plattform für Produktinnovation: 30+ Jira User Stories, Onboarding der Nutzer:innen in Confluence, UAT und Power-BI-Dashboards; Calls mit Teams in den USA.',
+    r3: 'Idea-to-Launch-Prozess und Entscheidungskriterien für Innovation.',
+    r4: 'Markt- und Wettbewerbsanalysen für 10+ Strategieprojekte; GenAI-Schulung für 300+ Nutzer:innen, ausführlich in Confluence dokumentiert.',
+    r5: 'SAP Order-to-Cash für die Bayer AG: 30+ Change Requests und 40+ Hintergrundjobs; Zusammenarbeit mit Anwendern von Bayer in den USA über Zeitzonen hinweg.',
+    r6: 'Fertigung von Beatmungsgeräten während COVID-19; Lean (5S, Kaizen).',
+    skH: 'Kenntnisse', skSub: 'Tools, die ich in echter Arbeit nutze.',
+    s1h: 'KI &amp; Automatisierung', s1: 'Claude (API, Code, eigene Skills), ChatGPT, Copilot, KI-Agenten, Evals, Make.com, Zapier, Power Automate',
+    s2h: 'Daten &amp; Integration', s2: 'SQL, REST APIs, Grafana, Power BI, Python (Grundlagen, KI-gestützt), SAP SD, Microsoft 365 (Excel fortgeschritten, PowerPoint, Word, Teams)',
+    s3h: 'Produkt &amp; Projekte', s3: 'Scrum, Kanban, Stage-Gate, Anforderungen (BRD, PRD, 30+ User Stories), Backlog-Pflege mit KI, Roadmaps, Business Cases, Jira, Confluence, Notion',
+    s4h: 'Ausbildung &amp; Sprachen', s4: 'M.Sc. Global Foresight and Technology Management, TH Ingolstadt (1,9) · B.E. Maschinenbau, Pune · Englisch C1, Deutsch B2, Hindi und Marathi Muttersprache',
+    ctH: 'Kontakt', ctSub: 'Gern spreche ich über diese Projekte und darüber, wie ich Ihres angehen würde.',
+    email: 'E-Mail',
+    privacy: 'Datenschutz: Diese Seite zählt Besuche mit GoatCounter. Es werden keine Cookies gesetzt und keine personenbezogenen Daten gespeichert; gezählt werden nur anonyme Seitenaufrufe.'
+  };
+  var H1 = {
+    en: 'I turn messy problems into <span class="rotate" id="rotate">processes</span><br>that people use every day.',
+    de: 'Ich mache aus unübersichtlichen Problemen <span class="rotate" id="rotate">Prozesse</span>,<br>die Teams täglich nutzen.'
+  };
+  var WORDS = { en: ['processes', 'dashboards', 'AI agents', 'automations', 'go-lives'],
+                de: ['Prozesse', 'Dashboards', 'KI-Agenten', 'Automatisierungen', 'Go-lives'] };
+  var EN = { more: 'Read more', less: 'Show less' };
+  var nodes = document.querySelectorAll('[data-i18n]');
+  nodes.forEach(function (n) { var k = n.dataset.i18n; if (!(k in EN)) EN[k] = n.innerHTML; });
+  var lang = 'en';
+
+  function t(k) { return (lang === 'de' ? DE : EN)[k]; }
+  function setLang(l) {
+    lang = l; root.lang = l; store('lang', l);
+    nodes.forEach(function (n) { var v = t(n.dataset.i18n); if (v !== undefined) n.innerHTML = v; });
+    document.getElementById('h1').innerHTML = H1[l];
+    document.getElementById('lang').textContent = l === 'de' ? 'EN' : 'DE';
+    document.querySelectorAll('.more').forEach(function (b) { b.textContent = t(b.closest('.case').classList.contains('open') ? 'less' : 'more'); });
+    document.querySelectorAll('[data-count]').forEach(function (b) { if (b.dataset.done) b.textContent = b.dataset.count + suffix(b); });
+    rot.words = WORDS[l]; rot.i = 0;
+  }
+  function suffix(b) { return (lang === 'de' && b.dataset.suffixDe) ? b.dataset.suffixDe : (b.dataset.suffix || ''); }
+  document.getElementById('lang').addEventListener('click', function () { setLang(lang === 'de' ? 'en' : 'de'); });
+
+  // ---- Theme toggle (remembered on this device) ----
+  var th = store('theme'); if (th) root.setAttribute('data-theme', th);
   document.getElementById('theme').addEventListener('click', function () {
     var dark = root.getAttribute('data-theme') ? root.getAttribute('data-theme') === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-    var next = dark ? 'light' : 'dark'; root.setAttribute('data-theme', next);
-    try { localStorage.setItem('theme', next); } catch (e) {}
+    var next = dark ? 'light' : 'dark'; root.setAttribute('data-theme', next); store('theme', next);
   });
 
-  // Rotating word in the headline (edit the list to change the words)
-  var words = ['processes', 'dashboards', 'AI agents', 'automations', 'go-lives'];
-  var el = document.getElementById('rotate');
-  if (!reduce && el) {
-    var i = 0;
+  // ---- Mobile menu ----
+  var nav = document.getElementById('nav'), menu = document.getElementById('menu');
+  menu.addEventListener('click', function () { var o = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+  document.querySelectorAll('#links a').forEach(function (a) { a.addEventListener('click', function () { nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); }); });
+
+  // ---- Rotating word in the headline ----
+  var rot = { words: WORDS.en, i: 0 };
+  if (!reduce) {
     setInterval(function () {
-      i = (i + 1) % words.length; var w = words[i], n = 0; el.textContent = '';
+      var el = document.getElementById('rotate'); if (!el) return;
+      rot.i = (rot.i + 1) % rot.words.length; var w = rot.words[rot.i], n = 0; el.textContent = '';
       var typing = setInterval(function () { el.textContent = w.slice(0, ++n); if (n >= w.length) clearInterval(typing); }, 70);
     }, 2600);
   }
 
-  // Reveal on scroll + count-up numbers
+  // ---- Case studies: "Read more" ----
+  document.querySelectorAll('.case').forEach(function (c, idx) {
+    var dl = c.querySelector('dl'); dl.id = 'case-details-' + idx;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'more';
+    b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', dl.id); b.textContent = EN.more;
+    c.insertBefore(b, dl);
+    b.addEventListener('click', function () { var o = c.classList.toggle('open'); b.setAttribute('aria-expanded', o ? 'true' : 'false'); b.textContent = t(o ? 'less' : 'more'); });
+  });
+
+  // ---- Filters: categories and clickable tool tags ----
+  var btns = document.querySelectorAll('.filters button'), cases = document.querySelectorAll('.case');
+  var note = document.getElementById('tagnote'), tagname = document.getElementById('tagname');
+  function show(test) { cases.forEach(function (c) { c.hidden = !test(c); if (!c.hidden) c.classList.add('in'); }); }
+  function pressCat(f) { btns.forEach(function (o) { o.setAttribute('aria-pressed', o.dataset.filter === f ? 'true' : 'false'); }); }
+  function clearTag() { note.classList.remove('on'); document.querySelectorAll('.tag.on').forEach(function (x) { x.classList.remove('on'); }); }
+  btns.forEach(function (b) { b.addEventListener('click', function () {
+    clearTag(); pressCat(b.dataset.filter); var f = b.dataset.filter;
+    show(function (c) { return f === 'all' || (' ' + c.dataset.cat + ' ').indexOf(' ' + f + ' ') > -1; });
+  }); });
+  document.querySelectorAll('.tag').forEach(function (tg) { tg.addEventListener('click', function () {
+    var name = tg.textContent; pressCat('all'); clearTag();
+    document.querySelectorAll('.tag').forEach(function (x) { if (x.textContent === name) x.classList.add('on'); });
+    show(function (c) { return Array.prototype.some.call(c.querySelectorAll('.tag'), function (x) { return x.textContent === name; }); });
+    tagname.textContent = name; note.classList.add('on');
+    document.getElementById('work').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  }); });
+  document.getElementById('tagclear').addEventListener('click', function () { clearTag(); pressCat('all'); show(function () { return true; }); });
+
+  // ---- Reveal on scroll + count-up numbers ----
   var items = document.querySelectorAll('section, .case, .num, .skill, .role');
   items.forEach(function (x) { x.classList.add('reveal'); });
   function countUp(b) {
-    var end = +b.dataset.count, suf = b.dataset.suffix || '', start = null;
-    if (reduce) { b.textContent = end + suf; return; }
+    var end = +b.dataset.count, start = null;
+    if (reduce) { b.textContent = end + suffix(b); return; }
     function step(ts) { if (!start) start = ts; var p = Math.min((ts - start) / 1200, 1);
-      b.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + suf; if (p < 1) requestAnimationFrame(step); }
+      b.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + suffix(b); if (p < 1) requestAnimationFrame(step); }
     requestAnimationFrame(step);
   }
   if ('IntersectionObserver' in window) {
@@ -335,28 +497,31 @@ nav .links a.active { color: var(--accent); font-weight: 600; }
     items.forEach(function (x) { io.observe(x); });
   } else { items.forEach(function (x) { x.classList.add('in'); }); }
 
-  // Case study filters
-  var btns = document.querySelectorAll('.filters button');
-  btns.forEach(function (b) { b.addEventListener('click', function () {
-    btns.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
-    var f = b.dataset.filter;
-    document.querySelectorAll('.case').forEach(function (c) {
-      c.hidden = !(f === 'all' || (' ' + c.dataset.cat + ' ').indexOf(' ' + f + ' ') > -1);
-      if (!c.hidden) c.classList.add('in');
-    });
-  }); });
-
-  // Reading progress bar + active link in the menu
-  var bar = document.getElementById('progress');
+  // ---- Progress bar, active menu link, back-to-top button ----
+  var bar = document.getElementById('progress'), totop = document.getElementById('totop');
   var links = document.querySelectorAll('nav .links a');
+  totop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
   function onScroll() {
     var h = document.documentElement; var max = h.scrollHeight - h.clientHeight;
     bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+    totop.classList.toggle('show', h.scrollTop > 600);
     var cur = '';
     ['work', 'experience', 'skills', 'contact'].forEach(function (id) { var s = document.getElementById(id); if (s && s.getBoundingClientRect().top < 140) cur = id; });
     links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + cur); });
   }
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // ---- Language: saved choice, else the browser language ----
+  var saved = store('lang');
+  setLang(saved === 'de' || saved === 'en' ? saved : ((navigator.language || '').toLowerCase().indexOf('de') === 0 ? 'de' : 'en'));
+
+  // ---- Visitor statistics (only if GOATCOUNTER is set) ----
+  if (GOATCOUNTER) {
+    document.getElementById('privacy').classList.add('on');
+    var s = document.createElement('script'); s.async = true; s.src = 'https://gc.zgo.at/count.js';
+    s.setAttribute('data-goatcounter', 'https://' + GOATCOUNTER + '.goatcounter.com/count');
+    document.body.appendChild(s);
+  }
 })();
 </script>
 </body>
